@@ -28,8 +28,13 @@ action = "Copy"
 key = "C"
 mods = "Command"
 
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
+
 [window]
 option_as_alt = "Both"
 decorations = "None"
 blur = true
-opacity = 0.95
+opacity = 0.9
