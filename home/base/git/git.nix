@@ -105,7 +105,7 @@ in
         d = "diff";
         s = "status";
         l = "log";
-        t = "trim --delete local --delete 'merged:*'";
+        t = "trim --delete local --delete 'merged:*' --delete 'remote:*'";
         w = "worktree";
 
         co = "checkout";
