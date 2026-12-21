@@ -2,6 +2,7 @@
 {
   home.packages = with pkgs; [
     dig
+    ethtool
     inetutils
     lsof
     openssh
