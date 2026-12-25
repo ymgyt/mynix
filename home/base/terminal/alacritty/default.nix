@@ -10,7 +10,7 @@
     #     wrapProgram $out/bin/alacritty --set WINIT_UNIX_BACKEND x11 --set
     #   '';
     # });
-    package = pkgs-unstable.alacritty;
+    package = pkgs-unstable.alacritty-graphics;
   };
 
   xdg.configFile."alacritty/alacritty.toml".source = ./alacritty.toml;
