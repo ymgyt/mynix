@@ -6,7 +6,6 @@ auto-completion = true
 completion-replace = true
 auto-format = true
 path-completion = true
-insecure = true           # disable prompt
 
 end-of-line-diagnostics = "hint"
 insert-final-newline = true
@@ -19,6 +18,10 @@ rainbow-brackets = true
 
 # Anything after --command will be interpreted as a command, so place it at the end
 shell = ["nu", "--stdin", "--no-std-lib", "--no-history", "--commands"]
+
+[editor.workspace-trust]
+level = "servers"
+prompt = false
 
 [editor.lsp]
 enable = true
