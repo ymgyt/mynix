@@ -1,4 +1,27 @@
-{ pkgs-unstable, ... }:
+{ lib, pkgs-unstable, ... }:
+let
+  # Zellij に移動キーを渡しつつ、英語入力に切り替える
+  englishOnMove =
+    lib.concatMapStringsSep "\n"
+      (key: ''
+        [[keyboard.bindings]]
+        key = "${key}"
+        mods = "Alt"
+        command = { program = "fcitx5-remote", args = ["-s", "keyboard-us"] }
+
+        [[keyboard.bindings]]
+        key = "${key}"
+        mods = "Alt"
+        action = "ReceiveChar"
+      '')
+      [
+        "ArrowUp"
+        "ArrowDown"
+        "ArrowLeft"
+        "ArrowRight"
+      ];
+in
+
 {
   programs.alacritty = {
     enable = true;
@@ -13,5 +36,7 @@
     package = pkgs-unstable.alacritty-graphics;
   };
 
-  xdg.configFile."alacritty/alacritty.toml".source = ./alacritty.toml;
+  xdg.configFile."alacritty/alacritty.toml".text =
+    builtins.readFile ./alacritty.toml
+    + lib.optionalString pkgs-unstable.stdenv.hostPlatform.isLinux ("\n" + englishOnMove);
 }
