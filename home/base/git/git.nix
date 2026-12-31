@@ -107,6 +107,7 @@ in
         a = "add";
         b = "branch -vv";
         d = "diff";
+        ds = "-c delta.side-by-side=true diff";
         s = "status";
         l = "log";
         t = "trim --delete local --delete 'merged:*' --delete 'remote:*'";
