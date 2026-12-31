@@ -5,8 +5,12 @@ in
 {
   programs.delta = {
     enable = true;
+    enableGitIntegration = true;
     options = {
       dark = true;
+      navigate = true;
+      line-numbers = true;
+      hunk-header-style = "file line-number syntax";
     };
   };
   programs.git = {
